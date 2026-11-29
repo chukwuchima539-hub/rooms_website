@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11101a">
+  <title>ROOMS — Escape the Dungeon</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Rooms home"><span class="brand-mark"></span><span>ROOMS</span></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#story">Story</a><a href="#rooms">Rooms</a><a href="#characters">Characters</a><a href="#controls">Controls</a>
+      </div>
+      <a class="nav-cta" href="#download">Play now</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span></span> A puzzle-platforming descent</p>
+        <h1>Escape the<br><em>dungeon.</em></h1>
+        <p class="hero-lede">Find the key. Outrun the Warden. Master fifty rooms built to test every jump, dash, and decision.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#download"><span class="button-icon">▶</span>Enter the dungeon</a>
+          <a class="text-button" href="#rooms">Explore the rooms <span>↓</span></a>
+        </div>
+      </div>
+      <div class="hero-game reveal">
+        <div class="game-frame">
+          <div class="frame-top"><span>ROOM 08 / 51</span><div class="hearts" aria-label="3 lives"><i></i><i></i><i></i></div></div>
+          <div class="scene">
+            <div class="moon"></div><div class="castle castle-back"></div><div class="castle castle-front"></div>
+            <div class="torch torch-left"><span></span></div><div class="torch torch-right"><span></span></div>
+            <div class="floating coin-a"><img src="../assets/images/coin_sheet.png" alt=""></div>
+            <div class="floating coin-b"><img src="../assets/images/coin_sheet.png" alt=""></div>
+            <div class="platform platform-a"></div><div class="platform platform-b"></div>
+            <div class="player-preview"><img src="../assets/images/player_sheet.png" alt="A pixel-art adventurer"></div>
+            <div class="enemy-preview"><span></span></div><div class="door-preview"><b></b></div><div class="ground"></div>
+          </div>
+          <div class="frame-bottom"><span>Find the key</span><span class="key-icon">◆</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Game highlights">
+      <div><strong>51</strong><span>Rooms to conquer</span></div>
+      <div><strong>9</strong><span>Playable characters</span></div>
+      <div><strong>1</strong><span>Way out</span></div>
+    </section>
+
+    <section class="story section" id="story">
+      <div class="section-heading reveal"><p class="eyebrow"><span></span> Your path</p><h2>Every room holds<br><em>a new trial.</em></h2></div>
+      <div class="story-grid">
+        <article class="story-card reveal"><div class="card-number">01</div><div class="card-art"><div class="archway"><span></span></div><div class="card-player"></div></div><div class="card-copy"><h3>Explore</h3><p>Read the room, trace hidden routes, and learn how each enemy moves.</p></div></article>
+        <article class="story-card reveal"><div class="card-number">02</div><div class="card-art"><div class="dash-line"></div><div class="card-player dashing"></div></div><div class="card-copy"><h3>Master</h3><p>Perfect the jump, time the dash, and turn every movement into momentum.</p></div></article>
+        <article class="story-card reveal"><div class="card-number">03</div><div class="card-art"><div class="boss-eye"><span></span></div><div class="boss-crown"></div></div><div class="card-copy"><h3>Escape</h3><p>Reach the Warden's chamber and earn the final door back to the surface.</p></div></article>
+      </div>
+    </section>
+
+    <section class="rooms-section section" id="rooms">
+      <div class="rooms-heading reveal">
+        <div class="section-heading"><p class="eyebrow"><span></span> The descent</p><h2>Choose your<br><em>challenge.</em></h2></div>
+        <div class="room-tabs" role="tablist" aria-label="Room difficulty">
+          <button class="active" data-filter="all" role="tab" aria-selected="true">All</button><button data-filter="trial" role="tab" aria-selected="false">Trials</button><button data-filter="danger" role="tab" aria-selected="false">Danger</button>
+        </div>
+      </div>
+      <div class="room-grid">
+        <article class="room-card reveal" data-type="trial"><div class="room-preview preview-one"><span class="room-label">ROOM 01</span><div class="preview-platform"></div><div class="preview-character"></div></div><div class="room-info"><div><h3>The First Step</h3><p>Learn the way forward.</p></div><span>01</span></div></article>
+        <article class="room-card reveal" data-type="danger"><div class="room-preview preview-two"><span class="room-label">ROOM 09</span><div class="lava"><i></i><i></i><i></i></div><div class="preview-character"></div></div><div class="room-info"><div><h3>The Molten Crossing</h3><p>Hop before the lava rises.</p></div><span>09</span></div></article>
+        <article class="room-card reveal" data-type="trial"><div class="room-preview preview-three"><span class="room-label">ROOM 51</span><div class="warden-silhouette"><b></b></div></div><div class="room-info"><div><h3>The Warden</h3><p>Face the keeper of Rooms.</p></div><span>51</span></div></article>
+      </div>
+    </section>
+
+    <section class="characters-section section" id="characters">
+      <div class="section-heading reveal"><p class="eyebrow"><span></span> The wayfarers</p><h2>Choose who<br><em>enters.</em></h2></div>
+      <div class="character-stage reveal">
+        <button class="character-arrow previous" aria-label="Previous character">←</button>
+        <div class="character-main"><div class="character-aura"></div><div class="character-pixel"><img src="../assets/images/player_sheet.png" alt="Wayfarer character"></div></div>
+        <div class="character-details"><span id="character-number">01 / 09</span><h3 id="character-name">Wayfarer</h3><p id="character-description">A steady traveller. Balanced, adaptable, and ready for every unknown.</p><div class="character-colors" id="character-colors"><i style="--swatch:#3c6496"></i><i style="--swatch:#5f8cbe"></i><i style="--swatch:#c83c3c"></i></div></div>
+        <button class="character-arrow next" aria-label="Next character">→</button>
+      </div>
+    </section>
+
+    <section class="controls section" id="controls">
+      <div class="control-panel reveal">
+        <div class="control-copy"><p class="eyebrow"><span></span> Know the keys</p><h2>Move with<br><em>purpose.</em></h2></div>
+        <div class="key-guide">
+          <div class="key-row"><div class="keys"><kbd>A</kbd><kbd>D</kbd></div><span>Move</span></div>
+          <div class="key-row"><div class="keys"><kbd>Space</kbd></div><span>Jump</span></div>
+          <div class="key-row"><div class="keys"><kbd>Q</kbd></div><span>Dash</span></div>
+          <div class="key-row"><div class="keys"><kbd>E</kbd></div><span>Interact</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download section" id="download">
+      <div class="download-card reveal">
+        <div class="download-emblem"><img src="../assets/images/torch_sheet.png" alt=""></div>
+        <div><p class="eyebrow"><span></span> The door awaits</p><h2>Enter <em>ROOMS</em></h2></div>
+        <a class="button primary" href="downloads/ROOMS.exe" download="ROOMS.exe"><span class="button-icon">↓</span>Download game</a>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark"></span><span>ROOMS</span></a><p>Escape the dungeon. Defeat the Warden.</p><a href="#top">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
